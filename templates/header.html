@@ -24,7 +24,7 @@
       </svg>
     </button>
   </header>
-  
+
   <!-- Mobile menu (hidden by default) -->
   <div class="md:hidden hidden bg-white absolute z-20 left-0 right-0 top-20 p-4 shadow-lg rounded-b-lg" id="mobile-menu">
     <div class="flex flex-col space-y-2">
@@ -34,13 +34,13 @@
       <a href="for-employers.html" class="px-4 py-3 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors">For Employers</a>
     </div>
   </div>
-  
+
   <script>
     // Set active nav item based on current page
     document.addEventListener('DOMContentLoaded', function() {
       const path = window.location.pathname;
       const page = path.split("/").pop();
-      
+
       if (page === "how-it-works.html") {
         document.getElementById("nav-how-it-works").classList.add("bg-white/30");
       } else if (page === "about-us.html") {
@@ -52,11 +52,11 @@
       } else if (page === "contact.html") {
         document.getElementById("nav-contact").classList.add("bg-white/30");
       }
-      
+
       // Toggle mobile menu
       const mobileMenuButton = document.getElementById('mobile-menu-button');
       const mobileMenu = document.getElementById('mobile-menu');
-      
+
       mobileMenuButton.addEventListener('click', function() {
         mobileMenu.classList.toggle('hidden');
       });

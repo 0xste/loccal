@@ -30,10 +30,10 @@
               </svg>
             </span>
           </div>
-          
+
           <h2 class="text-3xl md:text-4xl font-bold loccal-orange mb-4">Join the Movement</h2>
           <p class="text-gray-600 mb-8 max-w-xl mx-auto">Connect with local businesses, unlock exclusive perks, and support your community all in one place.</p>
-          
+
           <form action="https://formspree.io/f/myzwyrdk" method="POST" class="max-w-2xl mx-auto space-y-8 text-left">
             <div>
               <label class="block text-sm font-semibold text-gray-700">Email address</label>
@@ -66,13 +66,13 @@
             <button type="submit" class="bg-loccal-orange text-white px-8 py-4 rounded-xl font-semibold text-lg hover-bg-loccal-orange w-full transition-all duration-300 shadow-md hover:shadow-xl">
               <i class="fas fa-arrow-right-to-bracket mr-2"></i> Register Interest
             </button>
-            
+
             <p class="text-xs text-gray-500 text-center mt-4">
               By joining our waiting list, you consent to our <a href="terms-and-conditions.html" class="underline">privacy policy</a> and cookie use for location-based features.
             </p>
           </form>
         </section>
-        
+
         <!-- Features section -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           <div class="bg-white p-6 rounded-2xl shadow-md text-center">
@@ -86,7 +86,7 @@
             <h3 class="font-bold text-lg mb-2">Local Businesses</h3>
             <p class="text-gray-600 text-sm">Connect with nearby companies and offer exclusive perks that bring in foot traffic.</p>
           </div>
-          
+
           <div class="bg-white p-6 rounded-2xl shadow-md text-center">
             <div class="flex justify-center mb-4">
               <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#fae1d5]">
@@ -98,7 +98,7 @@
             <h3 class="font-bold text-lg mb-2">Employers</h3>
             <p class="text-gray-600 text-sm">Enhance employee benefits with unique local perks that boost engagement and retention.</p>
           </div>
-          
+
           <div class="bg-white p-6 rounded-2xl shadow-md text-center">
             <div class="flex justify-center mb-4">
               <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#fae1d5]">
@@ -113,11 +113,11 @@
         </section>
       </div>
     </main>
-    
+
     <!-- Footer container -->
     <div id="footer-container"></div>
 
-      
+
     <script>
       function updateFormFields() {
         const userType = document.getElementById('userType').value;
@@ -166,13 +166,13 @@
             <div class="transition-all duration-300 ease-in-out">
               <label class="block text-sm font-semibold text-gray-700">What kind of exposure or benefits would help your business most?</label>
               <textarea name="business_expectations" rows="4" class="mt-2 p-4 block w-full border border-gray-300 rounded-xl shadow-sm form-input" placeholder="Tell us how we can help your business grow through Loccal..."></textarea>
-              
+
               <label class="block mt-6 text-sm font-semibold text-gray-700">Would you be open to offering deals, hosting events, or partnering on community efforts?</label>
               <textarea name="business_participation" rows="3" class="mt-2 p-4 block w-full border border-gray-300 rounded-xl shadow-sm form-input"></textarea>
             </div>
           `;
         }
-        
+
         // Add animation
         if (formFields.innerHTML !== '') {
           setTimeout(() => {
@@ -196,30 +196,30 @@
         if (navigator.geolocation) {
           const locationBtn = document.getElementById('locationBtn');
           locationBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Getting location...';
-          
+
           navigator.geolocation.getCurrentPosition((position) => {
             document.getElementById('locationField').value = `${position.coords.latitude}, ${position.coords.longitude}`;
             locationBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Location acquired';
             locationBtn.classList.remove('bg-loccal-orange');
             locationBtn.classList.add('bg-green-500');
-            
+
             setTimeout(() => {
               locationBtn.innerHTML = '<i class="fas fa-location-dot mr-2"></i> Use My Location';
               locationBtn.classList.remove('bg-green-500');
               locationBtn.classList.add('bg-loccal-orange');
             }, 3000);
-            
+
           }, (error) => {
             locationBtn.innerHTML = '<i class="fas fa-exclamation-triangle mr-2"></i> Location failed';
             locationBtn.classList.remove('bg-loccal-orange');
             locationBtn.classList.add('bg-red-500');
-            
+
             setTimeout(() => {
               locationBtn.innerHTML = '<i class="fas fa-location-dot mr-2"></i> Use My Location';
               locationBtn.classList.remove('bg-red-500');
               locationBtn.classList.add('bg-loccal-orange');
             }, 3000);
-            
+
             alert("Unable to retrieve location. Please type your city or postcode manually.");
           });
         } else {

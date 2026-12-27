@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
       .catch(error => {
         console.error('Error loading header:', error);
       });
-  
+
     // Load footer
     fetch('templates/footer.html')
       .then(response => response.text())
